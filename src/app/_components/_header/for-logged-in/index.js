@@ -373,7 +373,7 @@ const Header = () => {
                 </IconButton>
 
                 {mobileSearchOpen && (
-                  <Box sx={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, left: '-110px', zIndex: 20, bgcolor: 'white', border: '1px solid #e5e7eb', borderRadius: '16px', boxShadow: '0 10px 25px rgba(15, 23, 42, 0.12)', p: 1.25 }}>
+                  <Box sx={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, left: '0px', zIndex: 20, bgcolor: 'white', border: '1px solid #e5e7eb', borderRadius: '16px', boxShadow: '0 10px 25px rgba(15, 23, 42, 0.12)', p: 1.25 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                       <Box sx={{ display: 'flex', alignItems: 'center', flex: 1, border: '1px solid #dfe6f1', backgroundColor: '#f5f7fb', borderRadius: '999px', px: 1.25, py: 0.75 }}>
                         <SearchIcon sx={{ color: '#6b7280', fontSize: 18, mr: 0.5 }} />

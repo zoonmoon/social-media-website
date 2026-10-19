@@ -1,4 +1,4 @@
-import { Typography, Box, Button, Collapse } from "@mui/material";
+import { Typography, Box, Button, Collapse, Divider } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useState } from "react";
 
@@ -9,7 +9,23 @@ export default function CreativesIntro() {
     <Box>
 
       
+
+
       <Typography sx={{ mt: 1 }}>
+        <strong>
+          The Online Community for Artists, Creators & Art Lovers
+        </strong>
+        <br />
+        <br />
+
+        <strong>
+          Share Your Art. Connect With Other Artists. Discover Creative Inspiration.
+        </strong>
+
+        <br />
+
+        <Divider sx={{my:2}} />
+
         <strong>
 
           The Founding Artist $100 Challenge is Live!
