@@ -11,17 +11,18 @@ export async function GET(request) {
 
     try {
         if (!sq) {
-            return new Response(JSON.stringify({ success: true, suggestions: [] }), {
+            return new Response(JSON.stringify({ success: true, suggestions: [], artists: [], posts: [] }), {
                 headers: { "Content-Type": "application/json" },
                 status: 200
             })
         }
 
-        const safeQuery = sq.replace(/'/g, "\\'")
-
         connection = await databaseConnection()
 
-        const query = `
+        const searchPattern = connection.escape(`%${sq}%`)
+        const safeUsername = connection.escape(loggedInUsername || 'unknown')
+
+        const artistQuery = `
             SELECT DISTINCT
                 u.username,
                 m.name,
@@ -30,18 +31,35 @@ export async function GET(request) {
             INNER JOIN user_more_info m 
                 ON u.username = m.username
             WHERE 
-                u.username != '${loggedInUsername || 'unknown'}'
+                u.username != ${safeUsername}
                 AND (
-                    u.username LIKE '%${safeQuery}%'
-                    OR m.name LIKE '%${safeQuery}%'
+                    u.username LIKE ${searchPattern}
+                    OR m.name LIKE ${searchPattern}
                 )
             ORDER BY m.name ASC
             LIMIT 50
         `
 
-        const suggestions = await executeQuery(connection, query)
+        const postQuery = `
+            SELECT
+                p.id,
+                p.caption,
+                p.username,
+                COALESCE(NULLIF(m.name, ''), p.username) AS posted_by_name,
+                m.profile_pic_src,
+                p.thumbnail
+            FROM posts p
+            LEFT JOIN user_more_info m
+                ON p.username = m.username
+            WHERE p.caption LIKE ${searchPattern}
+            ORDER BY p.posted_at DESC
+            LIMIT 50
+        `
 
-        return new Response(JSON.stringify({ success: true, suggestions }), {
+        const artists = await executeQuery(connection, artistQuery)
+        const posts = await executeQuery(connection, postQuery)
+
+        return new Response(JSON.stringify({ success: true, suggestions: artists, artists, posts }), {
             headers: { "Content-Type": "application/json" },
             status: 200
         })

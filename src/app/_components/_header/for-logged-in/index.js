@@ -233,7 +233,7 @@ const Header = () => {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') handleArtistSearch();
                   }}
-                  placeholder="Search artists..."
+                  placeholder="search ..."
                   style={{
                     border: 'none',
                     background: 'transparent',
@@ -383,7 +383,7 @@ const Header = () => {
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') handleArtistSearch();
                           }}
-                          placeholder="Search artists..."
+                          placeholder="search ..."
                           style={{
                             border: 'none',
                             background: 'transparent',

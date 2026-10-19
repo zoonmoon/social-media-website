@@ -1,12 +1,15 @@
 'use client'
 
 import Card from '@mui/material/Card';
+import CardActionArea from '@mui/material/CardActionArea';
+import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
+import CardMedia from '@mui/material/CardMedia';
 import Avatar from '@mui/material/Avatar';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
-import { Divider, Box, Button } from '@mui/material';
+import { Divider, Box, Button, Typography } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import { useState, useEffect } from 'react';
 import { getRequest } from '@/app/_components/file_upload';
@@ -15,7 +18,8 @@ import { useRouter } from 'next/navigation';
 
 export default function SearchResults({ params }) {
   const [loading, setIsLoading] = useState(true)
-  const [searchResults, setSearchResults] = useState([])
+  const [artistResults, setArtistResults] = useState([])
+  const [postResults, setPostResults] = useState([])
   const [searchTerm, setSearchTerm] = useState(decodeURIComponent(params.query || ''))
   const router = useRouter()
   const query = decodeURIComponent(params.query || '')
@@ -25,10 +29,12 @@ export default function SearchResults({ params }) {
       try {
         setIsLoading(true)
         const data = await getRequest('/api/search?query=' + encodeURIComponent(query))
-        setSearchResults(data?.suggestions || [])
+        setArtistResults(data?.artists || data?.suggestions || [])
+        setPostResults(data?.posts || [])
       } catch (error) {
         console.error(error)
-        setSearchResults([])
+        setArtistResults([])
+        setPostResults([])
       } finally {
         setIsLoading(false)
       }
@@ -37,8 +43,12 @@ export default function SearchResults({ params }) {
     fetchSearchResults()
   }, [query])
 
-  const handleClick = (username) => {
+  const handleArtistClick = (username) => {
     router.push(`/users/${encodeURIComponent(username)}`)
+  }
+
+  const handlePostClick = (postId) => {
+    router.push(`/posts/${encodeURIComponent(postId)}`)
   }
 
   const handleSearch = () => {
@@ -72,7 +82,7 @@ export default function SearchResults({ params }) {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleSearch()
                 }}
-                placeholder="Search artists..."
+                placeholder="search ..."
                 style={{
                   border: 'none',
                   background: 'transparent',
@@ -102,28 +112,74 @@ export default function SearchResults({ params }) {
               </div>
               <Divider />
               <div style={{ padding: '30px' }}>
-                {searchResults.length === 0 ? (
-                  <div style={{ textAlign: 'center', color: '#666' }}>
+                <Typography variant="h5" sx={{ mb: 2 }}>Artists</Typography>
+                {artistResults.length === 0 ? (
+                  <Typography sx={{ textAlign: 'center', color: '#666', mb: 3 }}>
                     No artists found for this search.
-                  </div>
+                  </Typography>
+                ) : (
+                  <Grid container spacing={2} sx={{ mb: 4 }}>
+                    {artistResults.map((artist) => (
+                      <Grid item xs={12} sm={6} md={4} key={artist.username}>
+                        <Card>
+                          <CardActionArea onClick={() => handleArtistClick(artist.username)}>
+                            <CardHeader
+                              avatar={
+                                <Avatar
+                                  src={artist.profile_pic_src || undefined}
+                                  alt={artist.name || artist.username}
+                                  aria-label="artist-profile"
+                                >
+                                  {!artist.profile_pic_src && (artist.name || artist.username || 'A').charAt(0).toUpperCase()}
+                                </Avatar>
+                              }
+                              title={artist.name || artist.username}
+                              subheader={`@${artist.username}`}
+                            />
+                          </CardActionArea>
+                        </Card>
+                      </Grid>
+                    ))}
+                  </Grid>
+                )}
+
+                <Typography variant="h5" sx={{ mb: 2 }}>Posts</Typography>
+                {postResults.length === 0 ? (
+                  <Typography sx={{ textAlign: 'center', color: '#666' }}>
+                    No posts found for this search.
+                  </Typography>
                 ) : (
                   <Grid container spacing={2}>
-                    {searchResults.map((sr, index) => (
-                      <Grid item xs={12} sm={6} md={4} key={`${sr.username}-${index}`} sx={{ justifyContent: 'center' }}>
-                        <Card style={{ cursor: 'pointer' }} onClick={() => handleClick(sr.username)}>
-                          <CardHeader
-                            avatar={
-                              <Avatar
-                                src={sr.profile_pic_src || undefined}
-                                alt={sr.name || sr.username}
-                                aria-label="artist-profile"
+                    {postResults.map((post) => (
+                      <Grid item xs={12} sm={6} md={4} key={post.id}>
+                        <Card>
+                          <CardActionArea onClick={() => handlePostClick(post.id)}>
+                            {post.thumbnail && (
+                              <CardMedia
+                                component="img"
+                                height="180"
+                                image={post.thumbnail}
+                                alt=""
+                              />
+                            )}
+                            <CardContent>
+                              <Typography
+                                variant="body1"
+                                sx={{
+                                  mb: 1,
+                                  display: '-webkit-box',
+                                  WebkitBoxOrient: 'vertical',
+                                  WebkitLineClamp: 2,
+                                  overflow: 'hidden'
+                                }}
                               >
-                                {!sr.profile_pic_src && (sr.name || sr.username || 'A').charAt(0).toUpperCase()}
-                              </Avatar>
-                            }
-                            title={sr.name || sr.username}
-                            subheader={`@${sr.username}`}
-                          />
+                                {post.caption || 'Untitled post'}
+                              </Typography>
+                              <Typography variant="body2" color="text.secondary">
+                                By {post.posted_by_name || post.username}
+                              </Typography>
+                            </CardContent>
+                          </CardActionArea>
                         </Card>
                       </Grid>
                     ))}
