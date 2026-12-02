@@ -11,6 +11,7 @@ const NonStickyFooter = () => {
         <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link href="/landing-pages/privacy-policy" style={linkStyle}><Typography variant="body2">Privacy Policy</Typography></Link>
           <Link href="/landing-pages/terms-of-use" style={linkStyle}><Typography variant="body2">Terms of use</Typography></Link>
+          <Link href="/sitemap" style={linkStyle}><Typography variant="body2">Sitemap</Typography></Link>
           <Link href="#" style={linkStyle}><Typography variant="body2">&copy; 2025 Beaver Entertainment LLC. All rights reserved.
           </Typography></Link>
         </Box>
