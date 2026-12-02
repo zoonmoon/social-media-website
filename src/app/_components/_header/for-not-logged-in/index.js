@@ -72,6 +72,16 @@ const LoggedOutHeader = () => {
         </Link>
       </ListItem>
       <ListItem button>
+        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/landing-pages/who-we-are">
+          <ListItemText primary="Who We Are" />
+        </Link>
+      </ListItem>
+      <ListItem button>
+        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/landing-pages/how-artyxpress-works">
+          <ListItemText primary="How ArtyXpress Works" />
+        </Link>
+      </ListItem>
+      <ListItem button>
         <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/pages/contact-us">
           <ListItemText primary="Contact us" />
         </Link>
@@ -309,6 +319,16 @@ const LoggedOutHeader = () => {
               <Link style={{ textDecoration: 'none', color: 'black' }} href={'/landing-pages/about-us'}>
                 <Button variant='plain' sx={{ margin: '0 10px' }}>
                   About Us
+                </Button>
+              </Link>
+              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/landing-pages/who-we-are'}>
+                <Button variant='plain' sx={{ margin: '0 10px' }}>
+                  Who We Are
+                </Button>
+              </Link>
+              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/landing-pages/how-artyxpress-works'}>
+                <Button variant='plain' sx={{ margin: '0 10px' }}>
+                  How ArtyXpress Works
                 </Button>
               </Link>
               <Link style={{ textDecoration: 'none', color: 'black' }} href={'/pages/contact-us'}>

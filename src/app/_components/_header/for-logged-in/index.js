@@ -117,6 +117,16 @@ const Header = () => {
         </Link>
       </ListItem>
       <ListItem button>
+        <Link href="/landing-pages/who-we-are" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
+          <ListItemText primary="Who We Are" />
+        </Link>
+      </ListItem>
+      <ListItem button>
+        <Link href="/landing-pages/how-artyxpress-works" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
+          <ListItemText primary="How ArtyXpress Works" />
+        </Link>
+      </ListItem>
+      <ListItem button>
         <Link href="/pages/contact-us" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
           <ListItemText primary="Contact us" />
         </Link>
@@ -334,6 +344,16 @@ const Header = () => {
             <Link href="/landing-pages/about-us" style={{ textDecoration: 'none', color: 'inherit' }}>
               <Button variant="plain" sx={{ margin: '0 10px' }}>
                 About us
+              </Button>
+            </Link>
+            <Link href="/landing-pages/who-we-are" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Button variant="plain" sx={{ margin: '0 10px' }}>
+                Who We Are
+              </Button>
+            </Link>
+            <Link href="/landing-pages/how-artyxpress-works" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Button variant="plain" sx={{ margin: '0 10px' }}>
+                How ArtyXpress Works
               </Button>
             </Link>
             <Link href="/pages/contact-us" style={{ textDecoration: 'none', color: 'inherit' }}>

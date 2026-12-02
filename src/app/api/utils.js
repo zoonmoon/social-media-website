@@ -94,7 +94,7 @@ export function getLoggedInUsername(){
   if(payload && payload.username !== undefined ){
     return {token_exists: true, username: payload.username}
   }else{
-    return {token_exists: false, username: null}
+    return {token_exists: false, username: 'guest'}
   }
   
 }

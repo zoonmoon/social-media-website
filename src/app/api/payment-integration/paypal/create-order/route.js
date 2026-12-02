@@ -93,7 +93,7 @@ export  async function POST(req) {
 
         
 
-        if(!token_exists) throw new Error("Please login to support artists")
+        // if(!token_exists) throw new Error("Please login to support artists")
 
         const order = await client.execute(request);
 

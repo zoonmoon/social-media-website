@@ -1,5 +1,6 @@
-import { Typography, Box, Button, Collapse, Divider } from "@mui/material";
+import { Typography, Box, Button, Collapse, Divider, Paper, Stack } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function CreativesIntro() {
@@ -7,9 +8,49 @@ export default function CreativesIntro() {
 
   return (
     <Box>
+      <Stack spacing={2} sx={{ mb: 2 }}>
+        <Paper
+          variant="outlined"
+          sx={{
+            p: 2.5,
+            borderRadius: 2,
+            borderColor: "primary.main",
+            backgroundColor: "#f7fbff",
+          }}
+        >
+          <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.75 }}>
+            For Artists
+          </Typography>
+          <Typography variant="body2" sx={{ mb: 2 }}>
+            Share your art, grow your visibility, build your personal art feed,
+            and receive support from a creative community.
+          </Typography>
+          <Button component={Link} href="/login" variant="contained" fullWidth>
+            Join &amp; Share Your Art
+          </Button>
+        </Paper>
 
-      
-
+        <Paper
+          variant="outlined"
+          sx={{
+            p: 2.5,
+            borderRadius: 2,
+            borderColor: "secondary.main",
+            backgroundColor: "#fdf9ff",
+          }}
+        >
+          <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.75 }}>
+            For Art Lovers
+          </Typography>
+          <Typography variant="body2" sx={{ mb: 2 }}>
+            Discover new artists and creative work, follow your interests, and
+            support the art community.
+          </Typography>
+          <Button component={Link} href="/login" variant="contained" color="secondary" fullWidth>
+            Join &amp; Discover Art
+          </Button>
+        </Paper>
+      </Stack>
 
       <Typography sx={{ mt: 1 }}>
         <strong>
