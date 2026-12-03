@@ -30,7 +30,6 @@ const Header = () => {
     const notis = await fetch('/api/notifications')
     const notisJson  = await notis.json()
     const unreadNotis = notisJson?.notifications?.filter(n => n.is_read == 0)
-    setIsAdmin(notisJson.is_admin)
     setHasAnyUnread(unreadNotis?.length > 0)
   }
 
@@ -44,9 +43,22 @@ const Header = () => {
     return username
   }
 
+  async function fetchAdminStatus() {
+    try {
+      const response = await fetch('/api/admin/auth/verify-is-admin')
+      if (!response.ok) throw new Error('Could not verify admin access')
+      const result = await response.json()
+      setIsAdmin(result.is_admin === true)
+    } catch (error) {
+      console.error('Failed to verify admin access:', error)
+      setIsAdmin(false)
+    }
+  }
+
   useEffect( () => {
 
     fetchNoti()
+    fetchAdminStatus()
     fetchProfileUsername()
       .then(setProfileUsername)
       .catch(error => console.error('Failed to load profile link:', error))
@@ -89,6 +101,13 @@ const Header = () => {
 
   const drawerItems = (
     <List>
+      {isAdmin && (
+        <ListItem button>
+          <Link href="/admin" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
+            <ListItemText primary="Admin Portal" />
+          </Link>
+        </ListItem>
+      )}
       <ListItem button>
         <Link href="/landing-pages/who-we-are" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
           <ListItemText primary="Who We Are" />
@@ -132,6 +151,11 @@ const Header = () => {
           <ListItemText primary="Terms of Use" />
         </Link>
       </ListItem>
+      <ListItem button>
+        <Link href="/admin/supporters" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
+          <ListItemText primary="Tippers List" />
+        </Link>
+      </ListItem>
 
       <ListItem button onClick={logOut}>
         <Link href="#" style={{ textDecoration: 'none', color: 'inherit' }}>
@@ -144,7 +168,7 @@ const Header = () => {
 
       <ListItem button>
         <Link href="#" style={{ textDecoration: 'none', color: 'inherit' }}>
-          <ListItemText primary="&copy; 2025 Beaver Entertainment LLC. All rights reserved." />
+          <ListItemText primary="&copy; 2026 Beaver Entertainment LLC. All rights reserved." />
         </Link>
       </ListItem>
     </List>

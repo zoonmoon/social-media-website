@@ -79,13 +79,18 @@ const LoggedOutHeader = () => {
           <ListItemText primary="Terms of Use" />
         </Link>
       </ListItem>
+      <ListItem button>
+        <Link href="/admin/supporters" style={{ textDecoration: 'none', color: 'black', width: '100%' }}>
+          <ListItemText primary="Tippers List" />
+        </Link>
+      </ListItem>
       
       <hr style={{opacity: 0.3}} /> 
 
 
       <ListItem button>
         <Link href="#" style={{ textDecoration: 'none', color: 'inherit' }}>
-          <ListItemText primary="&copy; 2025 Beaver Entertainment LLC. All rights reserved." />
+          <ListItemText primary="&copy; 2026 Beaver Entertainment LLC. All rights reserved." />
         </Link>
       </ListItem>
 

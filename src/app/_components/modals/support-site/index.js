@@ -178,7 +178,10 @@ const SupportModal = ({ open, handleClose }) => {
           borderRadius: '20px',
           padding: '10px',
           maxWidth: '800px',
-          minWidth: '350px'
+          minWidth: '350px',
+          maxHeight: '75vh',
+          display: 'flex',
+          flexDirection: 'column'
         },
       }}
       sx={{
@@ -193,43 +196,94 @@ const SupportModal = ({ open, handleClose }) => {
         </IconButton>
       </div>
 
-      <DialogTitle id="share-dialog-title" style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '24px' }}>
-          Support the Site
+      <DialogTitle id="share-dialog-title" sx={{ textAlign: 'center', fontWeight: 'bold', fontSize: '22px', py: 0.5 }}>
+          Help Keep Creativity Thriving!
       </DialogTitle>
 
-      <DialogContent>
-        <FormControl component="fieldset" fullWidth>
-          <RadioGroup value={selectedOption} onChange={handleOptionChange}>
-            <FormControlLabel value="coffee" control={<Radio />} label="Buy us a coffee ($5)" />
-            <FormControlLabel value="dinner" control={<Radio />} label="Buy us a dinner ($20)" />
-            <FormControlLabel value="dinner2" control={<Radio />} label="Buy our developers a dinner ($50)" />
-            <FormControlLabel value="suit" control={<Radio />} label="Buy our developers a new suit ($100)" />
+      <DialogContent sx={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0, px: 2, py: 1 }}>
+        <Box sx={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', pb: 0.5 }}>
+          <Typography color="text.secondary" sx={{ mb: 1, textAlign: 'center' }}>
+            Your support helps our independent arts community grow.
+          </Typography>
+          <FormControl component="fieldset" fullWidth>
+            <RadioGroup
+              value={selectedOption}
+              onChange={handleOptionChange}
+              sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, columnGap: 1, rowGap: 0 }}
+            >
+            <FormControlLabel
+              value="coffee"
+              control={<Radio />}
+              label={<SupportOptionLabel title="$5 – Show Your Support" description="Help keep ArtyXpress going." />}
+              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+            />
+            <FormControlLabel
+              value="dinner"
+              control={<Radio />}
+              label={<SupportOptionLabel title="$20 – Support Our Community" description="Help cover hosting and maintenance." />}
+              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+            />
+            <FormControlLabel
+              value="dinner2"
+              control={<Radio />}
+              label={<SupportOptionLabel title="$50 – Help Us Grow" description="Support improvements and outreach." />}
+              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+            />
+            <FormControlLabel
+              value="suit"
+              control={<Radio />}
+              label={<SupportOptionLabel title="$100 – Champion the Arts" description="Help build a stronger creative community." />}
+              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+            />
             <FormControlLabel
               value="custom"
               control={<Radio />}
               label={
-                <Box sx={{display:'flex', gap: '10px', alignItems:'center', flexWrap: 'wrap'}}>
-                        <div>
-                            Custom Amount: 
-                        </div>
-                        <TextField
-                            variant="outlined"
-                            type={'number'}
-                            size="small"
-                            placeholder="$"
-                            value={customAmount}
-                            onChange={handleCustomAmountChange}
-                            sx={{ maxWidth: '100px' }}
-                        />
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                  <SupportOptionLabel title="Custom Amount – Give Your Way" description="Every contribution makes a difference!" />
+                  <TextField
+                    variant="outlined"
+                    type="number"
+                    size="small"
+                    placeholder="$"
+                    value={customAmount}
+                    onChange={handleCustomAmountChange}
+                    sx={{ maxWidth: '140px' }}
+                  />
                 </Box>
               }
+              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
             />
-          </RadioGroup>
-        </FormControl>
-        <Box  justifyContent="center" mt={4}>
+            </RadioGroup>
+          </FormControl>
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1, textAlign: 'center' }}>
+            Contributions support ArtyXpress. To support individual artists, use Tip Artist.
+          </Typography>
+        </Box>
+        <Box sx={{ position: 'sticky', bottom: 0, flexShrink: 0, pt: 1, bgcolor: 'background.paper', borderTop: '1px solid', borderColor: 'divider' }}>
             {
                 !isContinueClicked || returnFinalAmount() < 1 ? (
-                    <BtnJoy disabled={returnFinalAmount() < 1} variant="solid" fullWidth onClick={handleSubmit}>
+                    <BtnJoy
+                      disabled={returnFinalAmount() < 1}
+                      variant="solid"
+                      size="lg"
+                      fullWidth
+                      onClick={handleSubmit}
+                      sx={{
+                        minHeight: 52,
+                        borderRadius: 2,
+                        fontSize: '1rem',
+                        fontWeight: 700,
+                        boxShadow: '0 6px 16px rgba(37, 99, 235, 0.28)',
+                        '&:not(:disabled)': {
+                          background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)',
+                          '&:hover': {
+                            background: 'linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%)',
+                            boxShadow: '0 8px 20px rgba(37, 99, 235, 0.36)',
+                          },
+                        },
+                      }}
+                    >
                         Continue
                     </BtnJoy>
                 ): (
@@ -251,6 +305,17 @@ const SupportModal = ({ open, handleClose }) => {
     </Dialog>
   );
 };
+
+const SupportOptionLabel = ({ title, description }) => (
+  <Box sx={{ py: 0.25 }}>
+    <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
+      {title}
+    </Typography>
+    <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2 }}>
+      {description}
+    </Typography>
+  </Box>
+);
 
 
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';

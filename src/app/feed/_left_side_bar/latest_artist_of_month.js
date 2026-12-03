@@ -114,6 +114,7 @@ import Link from "next/link";
 import { Button } from "@mui/joy";
 import LaunchIcon from '@mui/icons-material/Launch';
 import CloseIcon from '@mui/icons-material/Close';
+import SupportersListLink from '@/app/_components/supporters-list-link';
 
 const API = {
   GET: "/api/artists-of-months",
@@ -182,42 +183,49 @@ export default function LatestArtistOfMonth() {
 
 
   if (loading) { return ( <Box sx={{ display: "flex", marginTop:'20px', justifyContent: "center", p: 4, background:'white' }}> <CircularProgress /> </Box> ); }
-    if (  dismissed && isMobile) return null;
+    if (dismissed && isMobile) {
+      return <Box sx={{ maxWidth: 500, mx: 'auto', my: 2 }}><SupportersListLink /></Box>;
+    }
   
-    if(!artist) return 
+    if(!artist) return <Box sx={{ maxWidth: 500, mx: 'auto', my: 2 }}><SupportersListLink /></Box>;
 
   return (
-    <Card sx={{ maxWidth: 500, cursor: 'pointer', margin: "15px auto", position: 'relative' }}>
-      {isMobile && (
-        <IconButton 
-          size="small" 
-          onClick={handleDismiss} 
-          sx={{ position: 'absolute', top: 5, right: 5, zIndex: 2 }}
-        >
-          <CloseIcon />
-        </IconButton>
-      )}
-
-      <div onClick={() => router.push("/artists-of-months")} style={{ textAlign: 'center', display: 'flex',  justifyContent: isMobile?'left':'center', alignItems: 'center', gap: '8px', padding: '10px' }}> 
-        <Typography variant={'h6'}><strong>Artist of the Month</strong></Typography>
-        <LaunchIcon />
-      </div>
-
-      <CardActionArea onClick={() => router.push("/artists-of-months")}>
-        {artist.image_url && (
-          <CardMedia
-            component="img"
-            height="auto"
-            image={artist.image_url}
-            sx={{ objectFit: "cover" }}
-          />
+    <>
+      <Card sx={{ maxWidth: 500, cursor: 'pointer', margin: "15px auto", position: 'relative' }}>
+        {isMobile && (
+          <IconButton 
+            size="small" 
+            onClick={handleDismiss} 
+            sx={{ position: 'absolute', top: 5, right: 5, zIndex: 2 }}
+          >
+            <CloseIcon />
+          </IconButton>
         )}
-        <CardContent sx={{ textAlign: 'center' }}>
-          <Link href={'/artists-of-months'}>
-            <Button className="view-all-customn">View All</Button>
-          </Link>
-        </CardContent>
-      </CardActionArea>
-    </Card>
+
+        <div onClick={() => router.push("/artists-of-months")} style={{ textAlign: 'center', display: 'flex',  justifyContent: isMobile?'left':'center', alignItems: 'center', gap: '8px', padding: '10px' }}> 
+          <Typography variant={'h6'}><strong>Artist of the Month</strong></Typography>
+          <LaunchIcon />
+        </div>
+
+        <CardActionArea onClick={() => router.push("/artists-of-months")}>
+          {artist.image_url && (
+            <CardMedia
+              component="img"
+              height="auto"
+              image={artist.image_url}
+              sx={{ objectFit: "cover" }}
+            />
+          )}
+          <CardContent sx={{ textAlign: 'center' }}>
+            <Link href={'/artists-of-months'}>
+              <Button className="view-all-customn">View All</Button>
+            </Link>
+          </CardContent>
+        </CardActionArea>
+      </Card>
+      <Box sx={{ maxWidth: 500, mx: 'auto', my: 2 }}>
+        <SupportersListLink />
+      </Box>
+    </>
   );
 }

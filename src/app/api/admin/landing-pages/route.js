@@ -10,7 +10,30 @@ function createSlug(title) {
 
 import { databaseConnection, executeQuery, isAdmin } from "../../utils";
 
+async function validateBlocksCapacity(connection, serializedBlocks) {
+  const [column] = await executeQuery(connection, `
+    SELECT CHARACTER_OCTET_LENGTH AS max_bytes
+    FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE()
+      AND TABLE_NAME = 'dynamic_pages'
+      AND COLUMN_NAME = 'blocks'
+    LIMIT 1
+  `);
+
+  const maxBytes = Number(column?.max_bytes);
+  const blocksBytes = Buffer.byteLength(serializedBlocks, 'utf8');
+
+  if (maxBytes > 0 && blocksBytes > maxBytes) {
+    const error = new Error(
+      `Landing page blocks exceed the ${maxBytes}-byte database limit. Increase dynamic_pages.blocks to MEDIUMTEXT or LONGTEXT before saving this page.`
+    );
+    error.status = 413;
+    throw error;
+  }
+}
+
 export async function POST(req) {
+  let connection;
   try {
     const user = await isAdmin(req);
     if (!user) {
@@ -32,7 +55,9 @@ export async function POST(req) {
     }
 
     const slug = createSlug(title);
-    const connection = await databaseConnection();
+    const serializedBlocks = JSON.stringify(blocks || []);
+    connection = await databaseConnection();
+    await validateBlocksCapacity(connection, serializedBlocks);
 
     const query = `
       INSERT INTO dynamic_pages
@@ -57,7 +82,7 @@ export async function POST(req) {
         ${connection.escape(thumbnail)},
         ${connection.escape(meta_title)},
         ${connection.escape(meta_description)},
-        ${connection.escape(JSON.stringify(blocks || []))},
+        ${connection.escape(serializedBlocks)},
         2
       )
     `;
@@ -71,12 +96,17 @@ export async function POST(req) {
 
   } catch (err) {
     console.error(err);
-    return Response.json({ success: false, msg: "Server error" }, { status: 500 });
+    return Response.json(
+      { success: false, msg: err.status === 413 ? err.message : "Server error" },
+      { status: err.status || 500 }
+    );
+  } finally {
+    if (connection) connection.end();
   }
 }
 
-
 export async function PUT(req) {
+  let connection;
   try {
     const user = await isAdmin(req);
     if (!user) {
@@ -102,7 +132,9 @@ export async function PUT(req) {
     }
 
     const slug = createSlug(title);
-    const connection = await databaseConnection();
+    const serializedBlocks = JSON.stringify(blocks || []);
+    connection = await databaseConnection();
+    await validateBlocksCapacity(connection, serializedBlocks);
     
     const query = `
       UPDATE dynamic_pages SET
@@ -113,7 +145,7 @@ export async function PUT(req) {
         thumbnail = ${connection.escape(thumbnail)},
         meta_title = ${connection.escape(meta_title)},
         meta_description = ${connection.escape(meta_description)},
-        blocks = ${connection.escape(JSON.stringify(blocks || []))},
+        blocks = ${connection.escape(serializedBlocks)},
         version = 2,
         updated_at = CURRENT_TIMESTAMP
       WHERE id = ${connection.escape(id)}
@@ -128,7 +160,12 @@ export async function PUT(req) {
 
   } catch (err) {
     console.error(err);
-    return Response.json({ success: false, msg: "Server error" }, { status: 500 });
+    return Response.json(
+      { success: false, msg: err.status === 413 ? err.message : "Server error" },
+      { status: err.status || 500 }
+    );
+  } finally {
+    if (connection) connection.end();
   }
 }
 
@@ -139,7 +176,7 @@ export async function GET(request){
     try{
         
         let query = `
-            SELECT id, version, title, slug, author, created_at, status, thumbnail FROM dynamic_pages ORDER BY created_at DESC LIMIT 50
+            SELECT id, version, title, slug, author, created_at, status, thumbnail FROM dynamic_pages ORDER BY created_at DESC LIMIT 100
         `
 
         connection = await databaseConnection()

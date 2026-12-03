@@ -44,6 +44,17 @@
     overflow-x: hidden!important;
     margin: 0!important;
     padding: 0!important;
+    background-image: url('/site-assets/mobile-bg-image.webp');
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+@media (min-width: 769px) {
+    body {
+        background-image: url('/site-assets/desktop-bg-image.webp');
+    }
 }
 
 .css-145v6pe-MuiButtonBase-root-MuiTabScrollButton-root.Mui-disabled{

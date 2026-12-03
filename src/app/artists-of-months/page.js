@@ -24,6 +24,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import { Button } from "@mui/joy";
 import UploadMediaWidget from "../_components/_media-upload";
 import Link from "next/link";
+import SupportersListLink from '@/app/_components/supporters-list-link';
 // API endpoints
 const API = {
   GET: "/api/artists-of-months",
@@ -208,20 +209,23 @@ if (loading) {
 }
 
   return (
-    <Box sx={{ p: 3 }}>
-      <div style={{textAlign:'center'}}>
-        <Typography variant="h4" mb={2}>
+    <Box sx={{ p: 3, }}>
+      <div style={{textAlign:'center', background:'white', paddingTop:'15px', marginBottom:'20px'}}>
+        <Typography variant="h4" mb={2} >
           Artists of the Months
         </Typography>
         {
           isAdmin && (
-            <Button variant="solid" onClick={() => setOpenAdd(true)} sx={{ mb: 3 }}>
+            <Button variant="solid" onClick={() => setOpenAdd(true)} sx={{ mb: 2 }}>
               Add New Artist
             </Button>
           )
         }
       </div>
 
+      <Box sx={{ maxWidth: 560, mx: 'auto', mt: -0.5, mb: 3 }}>
+        <SupportersListLink />
+      </Box>
 
 <Grid container spacing={3} direction="column">
   {artists.map((artist) => (
@@ -287,7 +291,6 @@ if (loading) {
     </Grid>
   ))}
 </Grid>
-
 
       {/* Add Artist Dialog */}
       <Dialog open={openAdd} onClose={() => setOpenAdd(false)}>

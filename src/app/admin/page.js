@@ -8,7 +8,19 @@ import PaidIcon from '@mui/icons-material/Paid';
 import  VerifiedUserTwoTone from "@mui/icons-material/VerifiedUserTwoTone";
 import Person4Icon from '@mui/icons-material/Person4';
 import EmailIcon from '@mui/icons-material/Email';
+import InsightsIcon from '@mui/icons-material/Insights';
+import GroupsIcon from '@mui/icons-material/Groups';
 const adminBlocks = [
+    {
+        link: '/admin/analytics',
+        title: 'Analytics',
+        icon: <InsightsIcon fontSize={'large'} />
+    },
+    {
+        link: '/admin/supporters',
+        title: 'Tippers List',
+        icon: <GroupsIcon fontSize={'large'} />
+    },
     {
         link: '/admin/transactions',
         title: 'Transactions',
