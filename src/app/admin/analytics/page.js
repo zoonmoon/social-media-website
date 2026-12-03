@@ -168,7 +168,7 @@ export default function AnalyticsPage() {
     <>
       <Header />
       <Container maxWidth="xl" sx={{ py: 4 }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, mb: 3 }}>
+        <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, padding:'10px', background:'white' }}>
           Analytics
         </Typography>
 
@@ -234,7 +234,7 @@ export default function AnalyticsPage() {
               })}
             </Grid>
 
-            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, padding:'10px', background:'white' }}>
               Activity Trends
             </Typography>
             <Grid container spacing={2} sx={{ mb: 4 }}>
@@ -248,7 +248,7 @@ export default function AnalyticsPage() {
               ))}
             </Grid>
 
-            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, padding:'10px', background:'white' }}>
               Active Members · Last 30 Days
             </Typography>
             <TableContainer component={Card} variant="outlined">
