@@ -13,6 +13,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import { useRouter } from 'next/navigation';
 import PaypalButton from '@/app/_components/_payment_buttons/_paypal';
 import { SupportButton } from '@/app/_components/modals/support-artist';
+import ShareProfileLink from './share_profile_link';
 
 
 export default function ProfileBasicInfo({username}){
@@ -189,6 +190,9 @@ export default function ProfileBasicInfo({username}){
 
 
                 </div>
+<div style={{display:'flex', justifyContent:'center', marginTop:'12px'}}>
+    <ShareProfileLink username={username} />
+</div>
             </Stack>
         </Paper>
     )

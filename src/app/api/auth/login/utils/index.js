@@ -40,6 +40,7 @@ function setToken(user){
 export  async function handleLogin(social_login_id, social_login_type, name, picture, email = '') {
 
     let connection = false
+    let isNewUser = false
 
     try {
 
@@ -88,6 +89,7 @@ export  async function handleLogin(social_login_id, social_login_type, name, pic
         }else{
 
             // register the new user
+            isNewUser = true
 
             const username = name.toLowerCase().replace(/ /g, '-') + '-'+generateRandomString(10)
 
@@ -116,7 +118,7 @@ export  async function handleLogin(social_login_id, social_login_type, name, pic
             }
         }
 
-        return true;
+        return { success: true, isNewUser };
 
     } catch (error) {
 

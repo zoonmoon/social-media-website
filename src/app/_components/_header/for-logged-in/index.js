@@ -9,6 +9,8 @@ import { Button } from '@mui/joy';
 import { SupportSiteButton } from '../../modals/support-site';
 import CircleNotificationsIcon from '@mui/icons-material/CircleNotifications';
 import SearchIcon from '@mui/icons-material/Search';
+import PersonIcon from '@mui/icons-material/Person';
+import toast from 'react-hot-toast';
 
 import CircleIcon from '@mui/icons-material/Circle';
 const Header = () => {
@@ -18,6 +20,7 @@ const Header = () => {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [hasAnyUnread, setHasAnyUnread] = useState(false)
+  const [profileUsername, setProfileUsername] = useState('');
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // Check for mobile screen size
 
@@ -31,11 +34,34 @@ const Header = () => {
     setHasAnyUnread(unreadNotis?.length > 0)
   }
 
+  async function fetchProfileUsername() {
+    const profileResponse = await fetch('/api/feed/left-side-bar')
+    const profileJson = await profileResponse.json()
+    const username = profileJson?.userInfo?.username
+    if (!profileResponse.ok || profileJson?.success !== true || !username) {
+      throw new Error(profileJson?.msg || 'Could not load your profile')
+    }
+    return username
+  }
+
   useEffect( () => {
 
     fetchNoti()
+    fetchProfileUsername()
+      .then(setProfileUsername)
+      .catch(error => console.error('Failed to load profile link:', error))
 
   }, [])
+
+  const handleViewProfile = async () => {
+    try {
+      const username = profileUsername || await fetchProfileUsername()
+      setProfileUsername(username)
+      router.push(`/users/${encodeURIComponent(username)}`)
+    } catch (error) {
+      toast.error(error.message || 'Could not open your profile')
+    }
+  }
 
   const handleArtistSearch = () => {
     const q = searchTerm.trim();
@@ -64,59 +90,6 @@ const Header = () => {
   const drawerItems = (
     <List>
       <ListItem button>
-        <Link href="/feed" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Feed" />
-        </Link>
-      </ListItem>
-
-      <ListItem button>
-        <Link href="/settings" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Settings" />
-        </Link>
-      </ListItem>
-
-      <ListItem button>
-        <Link href="/blogs-v2/earn-money-online-here-creatives" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Earn Income" />
-        </Link>
-      </ListItem>
-
-      <ListItem button>
-        <Link href="/landing-pages" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Pages" />
-        </Link>
-      </ListItem>
-
-
-      {
-        isAdmin && (
-        <ListItem button>
-          <Link href="/admin" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-            <ListItemText primary="Admin Portal" />
-          </Link>
-        </ListItem>
-        )
-      }
-
-      <ListItem button>
-        <Link href="/artists-of-months" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Artists of the Months" />
-        </Link>
-      </ListItem>
-
-      
-      <ListItem button>
-        <Link href="/blogs-v2" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Blogs" />
-        </Link>
-      </ListItem>
-      
-      <ListItem button>
-        <Link href="/landing-pages/about-us" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
-          <ListItemText primary="About us" />
-        </Link>
-      </ListItem>
-      <ListItem button>
         <Link href="/landing-pages/who-we-are" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
           <ListItemText primary="Who We Are" />
         </Link>
@@ -127,24 +100,26 @@ const Header = () => {
         </Link>
       </ListItem>
       <ListItem button>
-        <Link href="/pages/contact-us" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Contact us" />
+        <Link href="/artists-of-months" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
+          <ListItemText primary="Featured Artists" />
         </Link>
       </ListItem>
-      <SupportSiteButton  type={'list_item'}/>
-
+      <ListItem button>
+        <Link href="/blogs-v2" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
+          <ListItemText primary="Blogs" />
+        </Link>
+      </ListItem>
+      <ListItem button>
+        <Link href="/landing-pages/about-us" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
+          <ListItemText primary="About Us" />
+        </Link>
+      </ListItem>
+      <SupportSiteButton type={'list_item'}/>
       <ListItem button>
         <Link href="/pages/be-the-one" style={{ textDecoration: 'none',width: '100%', color: 'inherit' }}>
           <ListItemText primary="Be the One" />
         </Link>
       </ListItem>
-
-      <ListItem button>
-        <Link href="/pages/faq" style={{ textDecoration: 'none',width: '100%', color: 'inherit' }}>
-          <ListItemText primary="FAQs" />
-        </Link>
-      </ListItem>
-
       <ListItem button>
         <Link href="/landing-pages/privacy-policy" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
           <ListItemText primary="Privacy Policy" />
@@ -309,43 +284,6 @@ const Header = () => {
         {/* Menu items in the center (only shown on larger screens) */}
         { (!isMobile && isMobile) && (
           <Container maxWidth="lg" sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <Link href="/feed" style={{ textDecoration: 'none', color: 'inherit' }}>
-              <Button variant="plain" sx={{ margin: '0 10px' }}>
-                Feed
-              </Button>
-            </Link>    
-
-            <Link href="/blogs-v2/earn-money-online-here-creatives" style={{ textDecoration: 'none', color: 'inherit' }}>
-              <Button variant="plain" sx={{ margin: '0 10px' }}>
-                Earn Income
-              </Button>
-            </Link>    
-
-
-
-                  {/* {
-                    isAdmin && (
-      
-
-            <Link href="/admin" style={{ textDecoration: 'none', color: 'inherit' }}>
-              <Button variant="plain" sx={{ margin: '0 10px' }}>
-                Admin Portal
-              </Button>
-            </Link>
-
-                    )
-                  } */}
-
-            <Link href="/settings" style={{ textDecoration: 'none', color: 'inherit' }}>
-              <Button variant="plain" sx={{ margin: '0 10px' }}>
-                Settings
-              </Button>
-            </Link>
-            <Link href="/landing-pages/about-us" style={{ textDecoration: 'none', color: 'inherit' }}>
-              <Button variant="plain" sx={{ margin: '0 10px' }}>
-                About us
-              </Button>
-            </Link>
             <Link href="/landing-pages/who-we-are" style={{ textDecoration: 'none', color: 'inherit' }}>
               <Button variant="plain" sx={{ margin: '0 10px' }}>
                 Who We Are
@@ -356,22 +294,35 @@ const Header = () => {
                 How ArtyXpress Works
               </Button>
             </Link>
-            <Link href="/pages/contact-us" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <Link href="/artists-of-months" style={{ textDecoration: 'none', color: 'inherit' }}>
               <Button variant="plain" sx={{ margin: '0 10px' }}>
-                Contact us
+                Featured Artists
               </Button>
             </Link>
-            <SupportSiteButton  type={'button'}/>
+            <Link href="/blogs-v2" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Button variant="plain" sx={{ margin: '0 10px' }}>
+                Blogs
+              </Button>
+            </Link>
+            <Link href="/landing-pages/about-us" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Button variant="plain" sx={{ margin: '0 10px' }}>
+                About Us
+              </Button>
+            </Link>
+            <SupportSiteButton type={'button'}/>
             <Link href="/pages/be-the-one" style={{ textDecoration: 'none', color: 'inherit' }}>
               <Button variant="plain" sx={{ margin: '0 10px' }}>
                 Be the One
               </Button>
             </Link>
-
-
-            <Link href="/pages/faq" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <Link href="/landing-pages/privacy-policy" style={{ textDecoration: 'none', color: 'inherit' }}>
               <Button variant="plain" sx={{ margin: '0 10px' }}>
-                FAQs
+                Privacy Policy
+              </Button>
+            </Link>
+            <Link href="/landing-pages/terms-of-use" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Button variant="plain" sx={{ margin: '0 10px' }}>
+                Terms of Use
               </Button>
             </Link>
 
@@ -422,6 +373,30 @@ const Header = () => {
                   </Box>
                 )}
               </>
+            )}
+            {!isMobile && (
+                <Button
+                  variant="solid"
+                  startDecorator={<PersonIcon />}
+                  onClick={handleViewProfile}
+                  sx={{
+                    mr: 0.5,
+                    px: 2,
+                    borderRadius: '999px',
+                    background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)',
+                    boxShadow: '0 8px 20px rgba(37, 99, 235, 0.24)',
+                    textTransform: 'none',
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                    '&:hover': {
+                      background: 'linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%)',
+                      boxShadow: '0 10px 24px rgba(37, 99, 235, 0.32)',
+                      transform: 'translateY(-1px)',
+                    },
+                  }}
+                >
+                  View your Profile
+                </Button>
             )}
             <Link href='/notifications'>
             <IconButton

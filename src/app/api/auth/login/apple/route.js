@@ -35,9 +35,12 @@ export async function POST(request) {
         console.log(decodedJWT)
         const loggedIn = await handleLogin(sub, 'apple', name, picture, decodedJWT.email)
     
-        if(loggedIn === true){
+        if(loggedIn?.success === true){
     
-            return new Response(JSON.stringify({ success: true}), {
+            return new Response(JSON.stringify({
+                success: true,
+                isNewUser: loggedIn.isNewUser
+            }), {
                 headers: {
                     "Content-Type": "application/json"
                 },

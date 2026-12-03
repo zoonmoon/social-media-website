@@ -30,6 +30,11 @@ export default function GoogleSignInButton() {
       if(!(googleSignInVerificationResponseJSON.success)){
         throw new Error(googleSignInVerificationResponseJSON.msg)
       }
+
+      if (googleSignInVerificationResponseJSON.isNewUser) {
+        localStorage.setItem('artyxpress_welcome_until', String(Date.now() + 24 * 60 * 60 * 1000));
+        localStorage.removeItem('artyxpress_welcome_dismissed');
+      }
     
       toast("Login successful, redirecting...")
 

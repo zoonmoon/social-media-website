@@ -4,6 +4,8 @@ import FeedPosts from "@/app/feed/feed_posts";
 import LoadingPosts from "@/app/feed/post_skeleton";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
+import { Box } from "@mui/material";
+import ShareProfileLink from "./share_profile_link";
 export default function UserPosts({username}){
 
     const [isLoading, setIsLoading]  = useState(true)
@@ -104,6 +106,9 @@ export default function UserPosts({username}){
                 ? <LoadingPosts />
                 : <></>
             }
+            <Box sx={{ display: 'flex', justifyContent: 'center', py: 3 }}>
+                <ShareProfileLink username={username} />
+            </Box>
         </>
     )
 }

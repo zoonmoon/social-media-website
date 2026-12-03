@@ -38,40 +38,6 @@ const LoggedOutHeader = () => {
       </ListItem>
       <hr style={{opacity: 0.3}} /> 
       <ListItem button>
-        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/feed">
-          <ListItemText primary="Feed" />
-        </Link>
-      </ListItem>
-      <ListItem button>
-        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/artists-of-months">
-          <ListItemText primary="Artist of the Month" />
-        </Link>
-      </ListItem>
-      <ListItem button>
-        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/blogs-v2/earn-money-online-here-creatives">
-          <ListItemText primary="Earn Income" />
-        </Link>
-      </ListItem>
-
-      <ListItem button>
-        <Link href="/landing-pages" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Pages" />
-        </Link>
-      </ListItem>
-
-    
-      <ListItem button>
-        <Link href="/blogs-v2" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
-          <ListItemText primary="Blogs" />
-        </Link>
-      </ListItem>
-
-      <ListItem button>
-        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/landing-pages/about-us">
-          <ListItemText primary="About us" />
-        </Link>
-      </ListItem>
-      <ListItem button>
         <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/landing-pages/who-we-are">
           <ListItemText primary="Who We Are" />
         </Link>
@@ -82,20 +48,24 @@ const LoggedOutHeader = () => {
         </Link>
       </ListItem>
       <ListItem button>
-        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/pages/contact-us">
-          <ListItemText primary="Contact us" />
+        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/artists-of-months">
+          <ListItemText primary="Featured Artists" />
         </Link>
       </ListItem>
-      <SupportSiteButton  type={'list_item'}/>
+      <ListItem button>
+        <Link href="/blogs-v2" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
+          <ListItemText primary="Blogs" />
+        </Link>
+      </ListItem>
+      <ListItem button>
+        <Link style={{ textDecoration: 'none', color: 'black', width: '100%' }} href="/landing-pages/about-us">
+          <ListItemText primary="About Us" />
+        </Link>
+      </ListItem>
+      <SupportSiteButton type={'list_item'}/>
       <ListItem button>
         <Link href="/pages/be-the-one" style={{ textDecoration: 'none',width: '100%',  color: 'inherit' }}>
           <ListItemText primary="Be the One" />
-        </Link>
-      </ListItem>
-
-      <ListItem button>
-        <Link href="/pages/faq" style={{ textDecoration: 'none',width: '100%', color: 'inherit' }}>
-          <ListItemText primary="FAQs" />
         </Link>
       </ListItem>
       <ListItem button>
@@ -302,25 +272,6 @@ const LoggedOutHeader = () => {
 
           <Container maxWidth="lg" sx={{ display: 'flex', justifyContent: 'flex-end' }}>
             <div>
-              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/feed'}>
-                <Button variant='plain' sx={{ margin: '0 10px' }}>
-                  Feed
-                </Button>
-              </Link>
-
-              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/blogs-v2/earn-money-online-here-creatives'}>
-                <Button variant='plain' sx={{ margin: '0 10px' }}>
-                  Earn Income
-                </Button>
-              </Link>
-
-
-
-              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/landing-pages/about-us'}>
-                <Button variant='plain' sx={{ margin: '0 10px' }}>
-                  About Us
-                </Button>
-              </Link>
               <Link style={{ textDecoration: 'none', color: 'black' }} href={'/landing-pages/who-we-are'}>
                 <Button variant='plain' sx={{ margin: '0 10px' }}>
                   Who We Are
@@ -331,25 +282,37 @@ const LoggedOutHeader = () => {
                   How ArtyXpress Works
                 </Button>
               </Link>
-              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/pages/contact-us'}>
+              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/artists-of-months'}>
                 <Button variant='plain' sx={{ margin: '0 10px' }}>
-                  Contact Us
+                  Featured Artists
                 </Button>
               </Link>
-              <SupportSiteButton  type={'button'}/>
+              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/blogs-v2'}>
+                <Button variant='plain' sx={{ margin: '0 10px' }}>
+                  Blogs
+                </Button>
+              </Link>
+              <Link style={{ textDecoration: 'none', color: 'black' }} href={'/landing-pages/about-us'}>
+                <Button variant='plain' sx={{ margin: '0 10px' }}>
+                  About Us
+                </Button>
+              </Link>
+              <SupportSiteButton type={'button'}/>
               <Link href="/pages/be-the-one" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Button variant="plain" sx={{ margin: '0 10px' }}>
                   Be the One
                 </Button>
               </Link>
-
-              <Link href="/pages/faq" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Link href="/landing-pages/privacy-policy" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Button variant="plain" sx={{ margin: '0 10px' }}>
-                  FAQs
+                  Privacy Policy
                 </Button>
               </Link>
-
-              
+              <Link href="/landing-pages/terms-of-use" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <Button variant="plain" sx={{ margin: '0 10px' }}>
+                  Terms of Use
+                </Button>
+              </Link>
               {/* Log In Button wrapped in Link */}
               <Link style={{ textDecoration: 'none', color: 'black' }} href="/login">
                 <Button variant={'solid'} sx={{ marginLeft: '10px', paddingTop:'10px', paddingBottom:'10px', minWidth: '200px' }}>

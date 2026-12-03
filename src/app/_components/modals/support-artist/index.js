@@ -177,7 +177,7 @@ const SupportModal = ({ open, handleClose, firstName, toBeSupportedID }) => {
         style: {
           borderRadius: '20px',
           padding: '10px',
-          maxWidth: '800px',
+          maxWidth: '450px',
           minWidth: '350px'
         },
       }}
@@ -194,7 +194,7 @@ const SupportModal = ({ open, handleClose, firstName, toBeSupportedID }) => {
       </div>
 
       <DialogTitle id="share-dialog-title" style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '24px' }}>
-          Support {firstName}
+          Tip {firstName}
       </DialogTitle>
 
       <DialogContent>
@@ -235,7 +235,7 @@ const SupportModal = ({ open, handleClose, firstName, toBeSupportedID }) => {
                 ): (
                     <>
                         <Stack direction={'column'} gap={2}>
-                            <Divider>Support with ${returnFinalAmount()}</Divider>
+                            <Divider>Tip with ${returnFinalAmount()}</Divider>
                             <PaypalButton 
                               handleFailure={handleFailure} 
                               handleSuccess={handleSuccess} 
@@ -249,6 +249,13 @@ const SupportModal = ({ open, handleClose, firstName, toBeSupportedID }) => {
 
         </Box>
       </DialogContent>
+      <Divider sx={{ mt: 2, mb: 2 }} />
+      <Typography color="text.secondary" sx={{ mb: 2, px: 2, textAlign: 'center', lineHeight: 1.6 }}>
+        <small>
+          Artists receive 85% of tips. The remaining 15% helps maintain ArtyXpress
+          and covers PayPal fees.
+        </small>
+      </Typography>
     </Dialog>
   );
 };
@@ -274,7 +281,7 @@ export const SupportButton = ({ firstName, toBeSupportedID, type }) => {
             startDecorator={<FavoriteBorderIcon />}
             onClick={handleOpen}
           >
-            {isMobile ? '' : 'Support'} {/* Conditionally render text */}
+            {isMobile ? 'Tip' : 'Tip Artist'}
           </Button>
         ) : (
           <ListItem  onClick={handleOpen} disablePadding>
@@ -282,7 +289,7 @@ export const SupportButton = ({ firstName, toBeSupportedID, type }) => {
               <ListItemIcon>
                   <FavoriteIcon />
               </ListItemIcon>
-              <ListItemText primary= {'Support ' + firstName} />
+              <ListItemText primary={'Tip ' + firstName} />
           </ListItemButton>
       </ListItem>
         )

@@ -20,9 +20,12 @@ export  async function POST(request) {
         
         const loggedIn = await handleLogin(sub, 'google', name, '', email)
         
-        if(loggedIn === true){
+        if(loggedIn?.success === true){
 
-            return new Response(JSON.stringify({ success: true }), {
+            return new Response(JSON.stringify({
+                success: true,
+                isNewUser: loggedIn.isNewUser
+            }), {
                 headers: {
                     "Content-Type": "application/json"
                 },

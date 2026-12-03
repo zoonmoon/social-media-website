@@ -1,7 +1,8 @@
 'use client'
 import FeedPosts from "./feed_posts"
 import RightSidebar from "./right_side_bar"
-import { Divider, Grid, Paper } from '@mui/material';
+import { Alert, Divider, Grid, IconButton, Paper } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 import {Container} from '@mui/material';
 import LeftSideBar from './_left_side_bar';
 import { useState, useEffect } from 'react';
@@ -27,6 +28,23 @@ export default function Feed(){
   const [posts, setPosts] = useState([])
 
   const [loading, setLoading] = useState(true)
+  const [showWelcome, setShowWelcome] = useState(false)
+
+  useEffect(() => {
+    const welcomeUntil = Number(localStorage.getItem('artyxpress_welcome_until') || 0);
+    const dismissed = localStorage.getItem('artyxpress_welcome_dismissed') === 'true';
+
+    if (!dismissed && welcomeUntil > Date.now()) {
+      setShowWelcome(true);
+    } else if (welcomeUntil && welcomeUntil <= Date.now()) {
+      localStorage.removeItem('artyxpress_welcome_until');
+    }
+  }, [])
+
+  const dismissWelcome = () => {
+    localStorage.setItem('artyxpress_welcome_dismissed', 'true');
+    setShowWelcome(false);
+  }
   
   const [feedTypeFilter, setFeedTypeFilter] = useState([]) 
 
@@ -199,6 +217,30 @@ export default function Feed(){
             }
           </Grid>
           <Grid item xs={12} md={6}>
+              {showWelcome && (
+                <Alert
+                  severity="success"
+                  icon={false}
+                  action={
+                    <IconButton
+                      aria-label="Dismiss welcome message"
+                      color="inherit"
+                      size="small"
+                      onClick={dismissWelcome}
+                    >
+                      <CloseIcon fontSize="inherit" />
+                    </IconButton>
+                  }
+                  sx={{
+                    mb: 2,
+                    alignItems: 'center',
+                    border: '1px solid #b7dfc2',
+                    borderRadius: 2,
+                  }}
+                >
+                  <strong>Welcome to ArtyXpress!</strong> Explore the feed, share your art, and connect with other creatives.
+                </Alert>
+              )}
 
               <Paper sx={{display: {xs:'none', md: 'block'}, paddingTop: {md: '20px', xs: '20px'}, paddingBottom: '20px', paddingLeft: '20px', paddingRight:'20px' }}>
                 <PostUploadFormInitiator data={profileStats} handlePostUploadFormDisplay={handlePostUploadFormDisplay} />
