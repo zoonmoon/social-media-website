@@ -37,7 +37,7 @@ export default async function SitemapPage() {
   }));
 
   return (
-    <main style={{ maxWidth: 960, margin: "32px auto", padding: "0 20px 100px" }}>
+    <main style={{ maxWidth: 960, background:'white', margin: "32px auto", padding: "10px 20px 100px" }}>
       <h1>Sitemap</h1>
 
       <section aria-labelledby="main-pages">
