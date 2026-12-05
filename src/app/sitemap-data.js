@@ -14,7 +14,8 @@ export const STATIC_SITEMAP_PAGES = [
   { path: "/pages/faq", label: "FAQ" },
   { path: "/pages/privacy-policy", label: "Privacy Policy" },
   { path: "/pages/terms-of-use", label: "Terms of Use" },
-  { path: "/artists-of-months", label: "Artists of the Months" },
+  { path: "/artists-of-months", label: "Featured Artists" },
+  { path: "/supporters", label: "Tippers List" },
   { path: "/collaboration-requests", label: "Collaboration Requests" },
   { path: "/sitemap", label: "Sitemap" },
 ];

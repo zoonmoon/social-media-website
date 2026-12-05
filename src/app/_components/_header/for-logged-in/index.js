@@ -101,6 +101,11 @@ const Header = () => {
 
   const drawerItems = (
     <List>
+      <ListItem button>
+        <Link href="/settings" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
+          <ListItemText primary="Settings" />
+        </Link>
+      </ListItem>
       {isAdmin && (
         <ListItem button>
           <Link href="/admin" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
@@ -152,7 +157,7 @@ const Header = () => {
         </Link>
       </ListItem>
       <ListItem button>
-        <Link href="/admin/supporters" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
+        <Link href="/supporters" style={{ textDecoration: 'none', width: '100%', color: 'inherit' }}>
           <ListItemText primary="Tippers List" />
         </Link>
       </ListItem>

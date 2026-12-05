@@ -74,6 +74,7 @@ export default function PPandCover({data}){
 
             <Divider />
             
+            <Link href={'/settings'} ><Button sx={{textAlign:'left!important', borderRadius: '0px'}} fullWidth variant={'plain'}>Settings</Button></Link>
             <Link href={'/mywallet'} ><Button sx={{textAlign:'left!important', borderRadius: '0px'}} fullWidth variant={'plain'}>My Wallet</Button></Link> 
             
 

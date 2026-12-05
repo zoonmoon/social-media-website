@@ -33,7 +33,7 @@ const API = {
   DELETE: "/api/artists-of-months",
 };
 
-export default function ArtistsOfMonthPage() {
+export default function FeaturedArtistsPage() {
   const [artists, setArtists] = useState([]);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
@@ -212,7 +212,7 @@ if (loading) {
     <Box sx={{ p: 3, }}>
       <div style={{textAlign:'center', background:'white', paddingTop:'15px', marginBottom:'20px'}}>
         <Typography variant="h4" mb={2} >
-          Artists of the Months
+          Featured Artists
         </Typography>
         {
           isAdmin && (
@@ -294,7 +294,7 @@ if (loading) {
 
       {/* Add Artist Dialog */}
       <Dialog open={openAdd} onClose={() => setOpenAdd(false)}>
-        <DialogTitle>Add New Artist of the Month</DialogTitle>
+        <DialogTitle>Add Featured Artist</DialogTitle>
         <DialogContent>
           <TextField
             autoFocus
@@ -344,7 +344,7 @@ if (loading) {
       {/* Edit Artist Dialog */}
 {/* Edit Artist Dialog */}
 <Dialog open={openEdit} onClose={() => setOpenEdit(false)}>
-  <DialogTitle>Edit Artist of the Month</DialogTitle>
+  <DialogTitle>Edit Featured Artist</DialogTitle>
   <DialogContent>
     <TextField
       autoFocus

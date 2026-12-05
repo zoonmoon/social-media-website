@@ -7,6 +7,7 @@ import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import AddAlertIcon from '@mui/icons-material/AddAlert';
 import LatestArtistOfMonth from "./latest_artist_of_month";
+import SupportersListLink from "@/app/_components/supporters-list-link";
 import PostUploadFormInitiator from "../post_upload_form_initiator";
 
 import { useRef, useState, useEffect } from "react";
@@ -94,11 +95,15 @@ export default function LeftSideBar({profileStats,handlFilterReset , handleFeedT
                     <GroupsDropdown handlFilterReset={handlFilterReset} handleFeedTypeFilterChange={handleFeedTypeFilterChange} feedTypeFilter={feedTypeFilter} />
                 </Box>
 
-                <LatestArtistOfMonth />
-
                 <Box sx={{display: {md: 'none', xs:'block'}}}>
                     <GroupsDropdown handlFilterReset={handlFilterReset} handleFeedTypeFilterChange={handleFeedTypeFilterChange} feedTypeFilter={feedTypeFilter} />
                 </Box>
+
+                <Box sx={{ maxWidth: 500, mx: 'auto', my: 2 }}>
+                    <SupportersListLink />
+                </Box>
+
+                <LatestArtistOfMonth />
 
             </div>
 

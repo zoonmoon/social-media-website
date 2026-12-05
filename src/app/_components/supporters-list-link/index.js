@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function SupportersListLink() {
   return (
-    <Link href="/admin/supporters" style={{ display: 'block', textDecoration: 'none' }}>
+    <Link href="/supporters" style={{ display: 'block', textDecoration: 'none' }}>
       <Button
         fullWidth
         variant="solid"

@@ -20,6 +20,12 @@ import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import WarningIcon from '@mui/icons-material/Warning';
 import RecommendIcon from '@mui/icons-material/Recommend';
 
+const supportDialogPaperSx = {
+  borderRadius: '24px',
+  width: 'calc(100% - 32px)',
+  m: { xs: 1, sm: 2 },
+  boxShadow: '0 24px 80px rgba(15, 23, 42, 0.24)',
+};
 
 const SupportModal = ({ open, handleClose }) => {
   const [selectedOption, setSelectedOption] = useState('coffee'); // Default selection
@@ -88,34 +94,23 @@ const SupportModal = ({ open, handleClose }) => {
         onClose={()=>{}}
         aria-labelledby="share-dialog-title"
         maxWidth="sm"
-        PaperProps={{
-          style: {
-            borderRadius: '20px',
-            padding: '10px',
-            maxWidth: '800px',
-            minWidth: '350px'
-          },
-        }}
+        PaperProps={{ sx: { ...supportDialogPaperSx, maxWidth: '420px' } }}
         sx={{
           backdropFilter: 'blur(10px)',
           backgroundColor: 'rgba(0, 0, 0, 0.6)',
         }}
       >
-        <div style={{display:'flex', justifyContent:'end', right: '100px'}}>
-          <IconButton onClick={handleClose} sx={{background:'rgba(0, 0, 0, 0.05)'}}  aria-label="close">
-              <CloseIcon />
-          </IconButton>
-        </div>
-        <DialogContent>
-          <Stack direction={'column'} gap={2}>
-            <div style={{textAlign:'center'}}>
-              <WarningIcon sx={{width: 80, height: 80, color:'red',  animation: 'scale 0.5s ease-in-out'}} />
-            </div>
-            <div id="share-dialog-title" style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '24px' }}>
+        <IconButton onClick={handleClose} sx={closeButtonSx} aria-label="close">
+          <CloseIcon />
+        </IconButton>
+        <DialogContent sx={{ p: { xs: 3, sm: 4 } }}>
+          <Stack direction="column" gap={2} alignItems="center">
+            <WarningIcon sx={{ width: 72, height: 72, color: 'error.main' }} />
+            <Typography id="share-dialog-title" variant="h5" sx={{ textAlign: 'center', fontWeight: 700 }}>
               Payment Failed
-            </div>
-            <Divider></Divider>
-            <Typography sx={{textAlign:'center'}}>
+            </Typography>
+            <Divider flexItem />
+            <Typography sx={{ textAlign: 'center' }}>
               Please try again later
             </Typography>
           </Stack>
@@ -131,34 +126,23 @@ const SupportModal = ({ open, handleClose }) => {
         onClose={()=>{}}
         aria-labelledby="share-dialog-title"
         maxWidth="sm"
-        PaperProps={{
-          style: {
-            borderRadius: '20px',
-            padding: '10px',
-            maxWidth: '800px',
-            minWidth: '350px'
-          },
-        }}
+        PaperProps={{ sx: { ...supportDialogPaperSx, maxWidth: '420px' } }}
         sx={{
           backdropFilter: 'blur(10px)',
           backgroundColor: 'rgba(0, 0, 0, 0.6)',
         }}
       >
-        <div style={{display:'flex', justifyContent:'end', right: '100px'}}>
-          <IconButton onClick={handleClose} sx={{background:'rgba(0, 0, 0, 0.05)'}}  aria-label="close">
-              <CloseIcon />
-          </IconButton>
-        </div>
-        <DialogContent>
-          <Stack direction={'column'} gap={2}>
-            <div style={{textAlign:'center'}}>
-              <CheckCircleRoundedIcon sx={{width: 80, height: 80, color:'green',  animation: 'scale 0.5s ease-in-out'}} />
-            </div>
-            <div id="share-dialog-title" style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '24px' }}>
+        <IconButton onClick={handleClose} sx={closeButtonSx} aria-label="close">
+          <CloseIcon />
+        </IconButton>
+        <DialogContent sx={{ p: { xs: 3, sm: 4 } }}>
+          <Stack direction="column" gap={2} alignItems="center">
+            <CheckCircleRoundedIcon sx={{ width: 72, height: 72, color: 'success.main' }} />
+            <Typography id="share-dialog-title" variant="h5" sx={{ textAlign: 'center', fontWeight: 700 }}>
               Payment Successful
-            </div>
-            <Divider></Divider>
-            <Typography sx={{textAlign:'center'}}>
+            </Typography>
+            <Divider flexItem />
+            <Typography sx={{ textAlign: 'center' }}>
               Thanks for supporting us.
             </Typography>
           </Stack>
@@ -174,14 +158,13 @@ const SupportModal = ({ open, handleClose }) => {
       aria-labelledby="share-dialog-title"
       maxWidth="sm"
       PaperProps={{
-        style: {
-          borderRadius: '20px',
-          padding: '10px',
-          maxWidth: '800px',
-          minWidth: '350px',
-          maxHeight: '75vh',
+        sx: {
+          ...supportDialogPaperSx,
+          maxWidth: '640px',
+          maxHeight: 'min(760px, calc(100dvh - 32px))',
           display: 'flex',
-          flexDirection: 'column'
+          flexDirection: 'column',
+          overflow: 'hidden',
         },
       }}
       sx={{
@@ -189,57 +172,68 @@ const SupportModal = ({ open, handleClose }) => {
         backgroundColor: 'rgba(0, 0, 0, 0.6)',
       }}
     >
+      <IconButton onClick={handleClose} sx={closeButtonSx} aria-label="close">
+        <CloseIcon />
+      </IconButton>
 
-      <div style={{display:'flex', justifyContent:'end', right: '100px'}}>
-        <IconButton onClick={handleClose} sx={{background:'rgba(0, 0, 0, 0.05)'}}  aria-label="close">
-            <CloseIcon />
-        </IconButton>
-      </div>
-
-      <DialogTitle id="share-dialog-title" sx={{ textAlign: 'center', fontWeight: 'bold', fontSize: '22px', py: 0.5 }}>
+      <DialogTitle
+        id="share-dialog-title"
+        sx={{
+          textAlign: 'center',
+          fontWeight: 700,
+          fontSize: { xs: '1.25rem', sm: '1.5rem' },
+          lineHeight: 1.3,
+          px: { xs: 3, sm: 7 },
+          pt: { xs: 5, sm: 4 },
+          pb: 1,
+        }}
+      >
           Help Keep Creativity Thriving!
       </DialogTitle>
 
-      <DialogContent sx={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0, px: 2, py: 1 }}>
-        <Box sx={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', pb: 0.5 }}>
-          <Typography color="text.secondary" sx={{ mb: 1, textAlign: 'center' }}>
+      <DialogContent sx={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0, px: { xs: 2, sm: 3 }, pt: 0, pb: 2 }}>
+        <Box sx={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', px: 0.5, pb: 1 }}>
+          <Typography color="text.secondary" sx={{ mb: 2, textAlign: 'center', lineHeight: 1.6 }}>
             Your support helps our independent arts community grow.
+          </Typography>
+          <Typography variant="subtitle2" sx={{ mb: 1.25, fontWeight: 700 }}>
+            Choose an amount
           </Typography>
           <FormControl component="fieldset" fullWidth>
             <RadioGroup
               value={selectedOption}
               onChange={handleOptionChange}
-              sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, columnGap: 1, rowGap: 0 }}
+              sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 1.25 }}
             >
             <FormControlLabel
               value="coffee"
               control={<Radio />}
               label={<SupportOptionLabel title="$5 – Show Your Support" description="Help keep ArtyXpress going." />}
-              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+              sx={amountOptionSx(selectedOption === 'coffee')}
             />
             <FormControlLabel
               value="dinner"
               control={<Radio />}
               label={<SupportOptionLabel title="$20 – Support Our Community" description="Help cover hosting and maintenance." />}
-              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+              sx={amountOptionSx(selectedOption === 'dinner')}
             />
             <FormControlLabel
               value="dinner2"
               control={<Radio />}
               label={<SupportOptionLabel title="$50 – Help Us Grow" description="Support improvements and outreach." />}
-              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+              sx={amountOptionSx(selectedOption === 'dinner2')}
             />
             <FormControlLabel
               value="suit"
               control={<Radio />}
               label={<SupportOptionLabel title="$100 – Champion the Arts" description="Help build a stronger creative community." />}
-              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+              sx={amountOptionSx(selectedOption === 'suit')}
             />
             <FormControlLabel
               value="custom"
               control={<Radio />}
               label={
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: { xs: 'stretch', sm: 'center' }, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1.5, width: '100%' }}>
                   <SupportOptionLabel title="Custom Amount – Give Your Way" description="Every contribution makes a difference!" />
                   <TextField
                     variant="outlined"
@@ -248,19 +242,19 @@ const SupportModal = ({ open, handleClose }) => {
                     placeholder="$"
                     value={customAmount}
                     onChange={handleCustomAmountChange}
-                    sx={{ maxWidth: '140px' }}
+                    sx={{ width: { xs: '100%', sm: 140 } }}
                   />
                 </Box>
               }
-              sx={{ alignItems: 'flex-start', mx: 0, my: 0.25, minWidth: 0 }}
+              sx={{ ...amountOptionSx(selectedOption === 'custom'), gridColumn: { sm: '1 / -1' } }}
             />
             </RadioGroup>
           </FormControl>
-          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1, textAlign: 'center' }}>
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2, textAlign: 'center', lineHeight: 1.5 }}>
             Contributions support ArtyXpress. To support individual artists, use Tip Artist.
           </Typography>
         </Box>
-        <Box sx={{ position: 'sticky', bottom: 0, flexShrink: 0, pt: 1, bgcolor: 'background.paper', borderTop: '1px solid', borderColor: 'divider' }}>
+        <Box sx={{ flexShrink: 0, pt: 2, bgcolor: 'background.paper', borderTop: '1px solid', borderColor: 'divider' }}>
             {
                 !isContinueClicked || returnFinalAmount() < 1 ? (
                     <BtnJoy
@@ -270,8 +264,8 @@ const SupportModal = ({ open, handleClose }) => {
                       fullWidth
                       onClick={handleSubmit}
                       sx={{
-                        minHeight: 52,
-                        borderRadius: 2,
+                        minHeight: 54,
+                        borderRadius: '14px',
                         fontSize: '1rem',
                         fontWeight: 700,
                         boxShadow: '0 6px 16px rgba(37, 99, 235, 0.28)',
@@ -288,7 +282,7 @@ const SupportModal = ({ open, handleClose }) => {
                     </BtnJoy>
                 ): (
                     <>
-                        <Stack direction={'column'} gap={2}>
+                        <Stack direction="column" gap={2}>
                             <Divider>Support with ${returnFinalAmount()}</Divider>
                             <SupportSitePaypalButton 
                               handleFailure={handleFailure} 
@@ -307,15 +301,42 @@ const SupportModal = ({ open, handleClose }) => {
 };
 
 const SupportOptionLabel = ({ title, description }) => (
-  <Box sx={{ py: 0.25 }}>
-    <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
+  <Box sx={{ py: 0.25, minWidth: 0 }}>
+    <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.4 }}>
       {title}
     </Typography>
-    <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2 }}>
+    <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.25, lineHeight: 1.45 }}>
       {description}
     </Typography>
   </Box>
 );
+
+const amountOptionSx = (isSelected) => ({
+  alignItems: 'flex-start',
+  m: 0,
+  minWidth: 0,
+  p: 1.5,
+  border: '1px solid',
+  borderColor: isSelected ? 'primary.main' : 'divider',
+  borderRadius: 2,
+  backgroundColor: isSelected ? 'rgba(37, 99, 235, 0.07)' : 'background.paper',
+  transition: 'border-color 150ms ease, background-color 150ms ease',
+  '&:hover': {
+    borderColor: 'primary.main',
+    backgroundColor: isSelected ? 'rgba(37, 99, 235, 0.1)' : 'action.hover',
+  },
+  '& .MuiRadio-root': { pt: 0.25 },
+  '& .MuiFormControlLabel-label': { flex: 1, minWidth: 0 },
+});
+
+const closeButtonSx = {
+  position: 'absolute',
+  top: 12,
+  right: 12,
+  zIndex: 1,
+  backgroundColor: 'rgba(15, 23, 42, 0.06)',
+  '&:hover': { backgroundColor: 'rgba(15, 23, 42, 0.12)' },
+};
 
 
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
@@ -352,6 +373,31 @@ export const SupportSiteButton = ({  type }) => {
 
         ) : 
         
+  type === "featured_button" ? (
+    <Button
+      variant="solid"
+      size="lg"
+      startDecorator={<FavoriteBorderIcon />}
+      onClick={handleOpen}
+      sx={{
+        px: 4,
+        borderRadius: '999px',
+        background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%)',
+        boxShadow: '0 8px 20px rgba(124, 58, 237, 0.3)',
+        fontSize: '1rem',
+        fontWeight: 700,
+        textTransform: 'none',
+        '&:hover': {
+          background: 'linear-gradient(135deg, #1d4ed8 0%, #6d28d9 55%, #be185d 100%)',
+          boxShadow: '0 10px 24px rgba(124, 58, 237, 0.38)',
+          transform: 'translateY(-1px)',
+        },
+      }}
+    >
+      Support Site
+    </Button>
+  )
+  :
           type === "button" ? (
             <>
               <Link onClick={handleOpen}  style={{ textDecoration: 'none', color: 'black' }} href={'#'}>

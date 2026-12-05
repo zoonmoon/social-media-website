@@ -46,7 +46,7 @@ export async function POST(request) {
         
     } catch (error) {
         if(error.message.includes('foreign key')){
-            error.message = "Incorrect username. Please visit artist of the month's profile and copy username."
+            error.message = "Incorrect username. Please visit the artist's profile and copy their username."
         }
         return new Response(JSON.stringify({ success: false, error: error.message }), {
             status: 500,

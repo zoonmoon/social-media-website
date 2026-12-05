@@ -17,7 +17,7 @@ const adminBlocks = [
         icon: <InsightsIcon fontSize={'large'} />
     },
     {
-        link: '/admin/supporters',
+        link: '/supporters',
         title: 'Tippers List',
         icon: <GroupsIcon fontSize={'large'} />
     },
@@ -33,7 +33,7 @@ const adminBlocks = [
     },
     {
         link: '/artists-of-months',
-        title: "Artists of Months",
+        title: "Featured Artists",
         icon: <Person4Icon  fontSize={'large'} />
     },
     {

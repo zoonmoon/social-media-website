@@ -80,7 +80,7 @@ const LoggedOutHeader = () => {
         </Link>
       </ListItem>
       <ListItem button>
-        <Link href="/admin/supporters" style={{ textDecoration: 'none', color: 'black', width: '100%' }}>
+        <Link href="/supporters" style={{ textDecoration: 'none', color: 'black', width: '100%' }}>
           <ListItemText primary="Tippers List" />
         </Link>
       </ListItem>
